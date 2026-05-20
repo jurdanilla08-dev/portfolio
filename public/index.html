@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janeth A. Urdanilla's Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f0ea 0%, #e8e0d8 100%);
+            color: #1e1e2a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path fill="%23dccfbc" fill-opacity="0.08" d="M100 0L200 100L100 200L0 100L100 0Z"/><circle cx="100" cy="100" r="80" fill="none" stroke="%23dccfbc" stroke-opacity="0.05" stroke-width="2"/></svg>');
+            background-repeat: repeat;
+            background-size: 60px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eae7e0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9a28c;
+            border-radius: 20px;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            background: rgba(255, 253, 250, 0.9);
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            padding: 18px 32px;
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+        nav a {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            color: #2c2b2b;
+            transition: 0.2s;
+            position: relative;
+        }
+        nav a:hover {
+            color: #b67e55;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #b67e55;
+            transition: 0.3s ease;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 28px;
+        }
+
+        .section-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 48px 44px;
+            margin-bottom: 56px;
+            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(241, 237, 232, 0.8);
+        }
+        .section-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 45px -14px rgba(0,0,0,0.12);
+        }
+
+        .hero {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 250, 245, 0.98), rgba(255, 255, 255, 0.95));
+        }
+        .hero .greeting {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #b9825b;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .hero h1 {
+            font-size: 3.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #2b2b2b, #7a5a44);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 12px 0 18px 0;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: #4a4845;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .btn-elegant {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 28px;
+            padding: 12px 32px;
+            background: transparent;
+            border: 1.5px solid #c2aa95;
+            border-radius: 40px;
+            text-decoration: none;
+            color: #3e2e23;
+            font-weight: 600;
+            transition: all 0.25s;
+        }
+        .btn-elegant:hover {
+            background: #c2aa95;
+            color: white;
+            border-color: #c2aa95;
+        }
+        .btn-elegant:hover i {
+            transform: translateX(4px);
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 28px;
+            position: relative;
+            display: inline-block;
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #dbbc9b;
+            border-radius: 6px;
+        }
+
+        .hobby-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+        .hobby-card {
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid #efebe6;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .hobby-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 30px -16px rgba(83, 62, 45, 0.15);
+        }
+        .hobby-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            background-color: #f3ede7;
+        }
+        .hobby-text {
+            padding: 24px 20px 26px;
+        }
+        .hobby-text h4 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2d2a27;
+        }
+        .hobby-text p {
+            color: #5b554e;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 12px 0;
+            border: 1px solid #e2dbd2;
+            border-radius: 18px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            background-color: #fefcf9;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: #c7ac8f;
+            box-shadow: 0 0 0 3px rgba(199, 172, 143, 0.1);
+        }
+        .send-btn {
+            width: 100%;
+            background: #2c2a27;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-weight: 600;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .send-btn:hover {
+            background: #b67e55;
+            transform: scale(0.98);
+        }
+
+        .crud-panel {
+            margin-top: 20px;
+            background: #fefaf5;
+            border-radius: 28px;
+            padding: 32px;
+            border: 1px solid #ede5db;
+        }
+        .add-item-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 28px;
+            align-items: flex-end;
+        }
+        .add-item-form input, .file-input-wrapper {
+            flex: 1;
+            min-width: 160px;
+        }
+        .add-item-form input[type="text"] {
+            padding: 12px 16px;
+            border: 1px solid #e2d8cf;
+            border-radius: 40px;
+            width: 100%;
+        }
+        .file-input-wrapper {
+            position: relative;
+        }
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        .file-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: #f5efe9;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #5b4c3c;
+            transition: 0.2s;
+            width: 100%;
+            justify-content: center;
+            border: 1px solid #e2d8cf;
+        }
+        .file-label:hover {
+            background: #e8dfd6;
+        }
+        .image-preview {
+            margin-top: 8px;
+            font-size: 0.75rem;
+            color: #b9825b;
+            text-align: center;
+        }
+        .crud-btn {
+            background: #e9e1d8;
+            border: none;
+            padding: 0 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            height: 46px;
+            transition: 0.2s;
+        }
+        .crud-btn-primary {
+            background: #2c2a27;
+            color: white;
+        }
+        .crud-btn-primary:hover {
+            background: #b67e55;
+            transform: translateY(-2px);
+        }
+        .crud-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .crud-item {
+            background: white;
+            border-radius: 20px;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border: 1px solid #f0e7df;
+            gap: 12px;
+        }
+        .crud-item-info {
+            flex: 1;
+        }
+        .crud-item-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .item-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .item-actions button {
+            background: transparent;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+        .edit-btn { color: #b9825b; }
+        .edit-btn:hover { background: #f7efe7; }
+        .delete-btn { color: #b6655a; }
+        .delete-btn:hover { background: #fce9e6; }
+        footer {
+            text-align: center;
+            padding: 32px 20px;
+            border-top: 1px solid rgba(233, 226, 218, 0.7);
+            color: #8b7a6b;
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2c2a27;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 2000;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        @media (max-width: 700px) {
+            .section-card { padding: 32px 20px; }
+            .hero h1 { font-size: 2.5rem; }
+            .add-item-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#home"><i class="fas fa-home"></i> Home</a>
+    <a href="#about"><i class="fas fa-user"></i> About</a>
+    <a href="#hobbies"><i class="fas fa-heart"></i> Hobbies</a>
+    <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="#crud-manager"><i class="fas fa-database"></i> Admin</a>
+</nav>
+
+<div class="container">
+    <section id="home" class="section-card hero" data-aos="fade-up">
+        <div class="greeting">✨ welcome to my universe ✨</div>
+        <h1>Janeth A. Urdanilla</h1>
+        <p>Passionate about creativity, confidence, and self-growth. Pageant enthusiast & BSIT explorer — turning visions into elegant reality.</p>
+        <a href="#hobbies" class="btn-elegant">Discover My World <i class="fas fa-arrow-right"></i></a>
+    </section>
+
+    <section id="about" class="section-card" data-aos="fade-up" data-aos-delay="100">
+        <h2>About Me</h2>
+        <p style="font-size: 1.05rem;">I am a 21-year-old BSIT student and the youngest daughter in my family, currently living in La Paz, Agusan del Sur. I have a strong passion for pageant modeling, where I get to express my confidence, creativity, and individuality. Beyond academics and the runway, I love exploring new places and experiences, always eager to learn and grow.</p>
+        <div style="display: flex; gap: 20px; margin-top: 24px; flex-wrap: wrap;">
+            <span style="background:#f5efe9; padding:6px 18px; border-radius: 40px;"><i class="fas fa-gem"></i> Pageantry</span>
+            <span style="background:#f5efe9; padding:6px 18px; border-radius: 40px;"><i class="fas fa-laptop-code"></i> Tech Dreamer</span>
+        </div>
+    </section>
+
+    <section id="hobbies" class="section-card" data-aos="fade-up" data-aos-delay="200">
+        <h2>My Hobbies & Joys</h2>
+        <div id="hobbiesGridContainer" class="hobby-grid">Loading...</div>
+    </section>
+
+    <section id="contact" class="section-card" data-aos="fade-up">
+        <h2>Send a Message</h2>
+        <form id="messageForm" class="contact-form">
+            <input type="text" id="contactName" placeholder="Your full name" required>
+            <input type="email" id="contactEmail" placeholder="Email address" required>
+            <textarea id="contactMsg" rows="3" placeholder="Write something beautiful..."></textarea>
+            <button type="submit" class="send-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+        <div id="formFeedback" style="margin-top: 16px; text-align: center;"></div>
+    </section>
+
+    <section id="crud-manager" class="section-card" data-aos="fade-up" data-aos-delay="250">
+        <div class="crud-panel">
+            <h3><i class="fas fa-cogs"></i> Content Management (CRUD)</h3>
+            <div class="add-item-form">
+                <input type="text" id="newHobbyTitle" placeholder="Hobby title" required>
+                <input type="text" id="newHobbyDesc" placeholder="Description" required>
+                <div class="file-input-wrapper">
+                    <label class="file-label" for="hobbyImageInput">
+                        <i class="fas fa-cloud-upload-alt"></i> Upload Image
+                    </label>
+                    <input type="file" id="hobbyImageInput" accept="image/jpeg,image/png,image/jpg,image/webp">
+                    <div id="imagePreviewName" class="image-preview"></div>
+                </div>
+                <button id="addHobbyBtn" class="crud-btn crud-btn-primary"><i class="fas fa-plus"></i> Add Hobby</button>
+            </div>
+            <h4><i class="fas fa-palette"></i> Manage Hobbies</h4>
+            <div id="hobbiesManageList" class="crud-items-list"></div>
+            <hr style="margin: 20px 0;">
+            <h4><i class="fas fa-comments"></i> Messages (CRUD)</h4>
+            <div id="messagesManageList" class="crud-items-list"></div>
+            <button id="clearAllMessagesBtn" class="crud-btn" style="background:#f4e6dd;"><i class="fas fa-trash-alt"></i> Clear All Messages</button>
+        </div>
+    </section>
+</div>
+<footer>
+    <p>© 2026 Janeth A. Urdanilla — Full Stack Portfolio with Local Image Upload</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+    
+    const API_BASE = '/api';
+    let currentImageFile = null;
+    
+    // Handle image file selection
+    const imageInput = document.getElementById('hobbyImageInput');
+    const imagePreview = document.getElementById('imagePreviewName');
+    
+    imageInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+            currentImageFile = e.target.files[0];
+            imagePreview.innerHTML = `<i class="fas fa-check-circle"></i> ${currentImageFile.name.substring(0, 25)}`;
+            imagePreview.style.color = '#4a9e6b';
+        } else {
+            currentImageFile = null;
+            imagePreview.innerHTML = '';
+        }
+    });
+    
+    function showToast(msg, isError = false) {
+        let toast = document.createElement('div');
+        toast.className = 'toast-msg';
+        toast.style.background = isError ? '#b6655a' : '#2c2a27';
+        toast.innerHTML = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+    
+    // Convert file to base64
+    function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = error => reject(error);
+        });
+    }
+    
+    async function fetchHobbies() {
+        try {
+            const res = await fetch(`${API_BASE}/hobbies`);
+            const hobbies = await res.json();
+            renderHobbiesGrid(hobbies);
+            renderHobbiesManage(hobbies);
+        } catch (err) {
+            showToast('Error loading hobbies', true);
+        }
+    }
+    
+    function renderHobbiesGrid(hobbies) {
+        const grid = document.getElementById('hobbiesGridContainer');
+        if (!hobbies.length) {
+            grid.innerHTML = '<p style="text-align:center;">No hobbies added yet. Use admin panel to add!</p>';
+            return;
+        }
+        grid.innerHTML = hobbies.map(hobby => `
+            <div class="hobby-card" data-aos="fade-up">
+                <img src="${hobby.image_url || 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800'}" class="hobby-img" alt="${hobby.title}" onerror="this.src='https://via.placeholder.com/400x240?text=Upload+Image'">
+                <div class="hobby-text">
+                    <h4>${escapeHtml(hobby.title)}</h4>
+                    <p>${escapeHtml(hobby.description)}</p>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    function renderHobbiesManage(hobbies) {
+        const manageDiv = document.getElementById('hobbiesManageList');
+        if (!hobbies.length) {
+            manageDiv.innerHTML = '<div class="crud-item">No hobbies. Add one above ☝️</div>';
+            return;
+        }
+        manageDiv.innerHTML = hobbies.map(hobby => `
+            <div class="crud-item" data-id="${hobby.id}">
+                ${hobby.image_url ? `<img src="${hobby.image_url}" class="crud-item-img" alt="preview">` : '<div style="width:50px;height:50px;background:#e9e1d8;border-radius:12px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-image"></i></div>'}
+                <div class="crud-item-info">
+                    <strong>${escapeHtml(hobby.title)}</strong><br>
+                    <small>${escapeHtml(hobby.description.substring(0, 60))}</small>
+                </div>
+                <div class="item-actions">
+                    <button class="edit-btn" onclick="editHobby(${hobby.id}, '${escapeHtml(hobby.title).replace(/'/g, "\\'")}', '${escapeHtml(hobby.description).replace(/'/g, "\\'")}')"><i class="fas fa-edit"></i> Edit</button>
+                    <button class="delete-btn" onclick="deleteHobby(${hobby.id})"><i class="fas fa-trash"></i> Del</button>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    async function fetchMessages() {
+        try {
+            const res = await fetch(`${API_BASE}/messages`);
+            const msgs = await res.json();
+            renderMessagesManage(msgs);
+        } catch (err) {
+            showToast('Error loading messages', true);
+        }
+    }
+    
+    function renderMessagesManage(messages) {
+        const container = document.getElementById('messagesManageList');
+        if (!messages.length) {
+            container.innerHTML = '<div class="crud-item">No messages yet.</div>';
+            return;
+        }
+        container.innerHTML = messages.map(msg => `
+            <div class="crud-item" data-id="${msg.id}">
+                <div class="crud-item-info">
+                    <strong>${escapeHtml(msg.name)}</strong> (${escapeHtml(msg.email)})<br>
+                    <small>${escapeHtml(msg.message)}</small><br>
+                    <small style="color:#aaa;">${msg.created_at || ''}</small>
+                </div>
+                <div class="item-actions">
+                    <button class="delete-btn" onclick="deleteMessage(${msg.id})"><i class="fas fa-trash"></i> Delete</button>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    // Add hobby with image upload
+    document.getElementById('addHobbyBtn').addEventListener('click', async () => {
+        const title = document.getElementById('newHobbyTitle').value.trim();
+        const description = document.getElementById('newHobbyDesc').value.trim();
+        
+        if (!title || !description) {
+            showToast('Title and description required', true);
+            return;
+        }
+        
+        let imageDataUrl = null;
+        if (currentImageFile) {
+            try {
+                imageDataUrl = await fileToBase64(currentImageFile);
+            } catch (err) {
+                showToast('Failed to process image', true);
+                return;
+            }
+        }
+        
+        try {
+            const res = await fetch(`${API_BASE}/hobbies`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, description, image_url: imageDataUrl })
+            });
+            if (res.ok) {
+                showToast('Hobby added successfully');
+                document.getElementById('newHobbyTitle').value = '';
+                document.getElementById('newHobbyDesc').value = '';
+                imageInput.value = '';
+                currentImageFile = null;
+                imagePreview.innerHTML = '';
+                fetchHobbies();
+            } else {
+                const err = await res.json();
+                showToast(err.error || 'Failed to add', true);
+            }
+        } catch (err) { 
+            showToast('Server error', true); 
+        }
+    });
+    
+    window.editHobby = async (id, oldTitle, oldDesc) => {
+        const newTitle = prompt('Edit title:', oldTitle);
+        if (newTitle === null) return;
+        const newDesc = prompt('Edit description:', oldDesc);
+        if (newDesc === null) return;
+        
+        // Optional: allow image update during edit
+        const updateImage = confirm('Do you want to update the image? Click OK to upload new image, Cancel to keep current.');
+        let newImageUrl = null;
+        
+        if (updateImage) {
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/jpeg,image/png,image/jpg,image/webp';
+            const imagePromise = new Promise((resolve) => {
+                fileInput.onchange = async (e) => {
+                    if (e.target.files && e.target.files[0]) {
+                        const base64 = await fileToBase64(e.target.files[0]);
+                        resolve(base64);
+                    } else {
+                        resolve(null);
+                    }
+                };
+                fileInput.click();
+            });
+            newImageUrl = await imagePromise;
+        }
+        
+        try {
+            const res = await fetch(`${API_BASE}/hobbies/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title: newTitle, description: newDesc, image_url: newImageUrl })
+            });
+            if (res.ok) {
+                showToast('Hobby updated');
+                fetchHobbies();
+            } else {
+                showToast('Update failed', true);
+            }
+        } catch (err) { showToast('Error', true); }
+    };
+    
+    window.deleteHobby = async (id) => {
+        if (!confirm('Delete this hobby permanently?')) return;
+        try {
+            const res = await fetch(`${API_BASE}/hobbies/${id}`, { method: 'DELETE' });
+            if (res.ok) {
+                showToast('Hobby deleted');
+                fetchHobbies();
+            } else {
+                showToast('Delete failed', true);
+            }
+        } catch (err) { showToast('Error', true); }
+    };
+    
+    document.getElementById('messageForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('contactEmail').value.trim();
+        const message = document.getElementById('contactMsg').value.trim();
+        if (!name || !email || !message) {
+            showToast('All fields required', true);
+            return;
+        }
+        try {
+            const res = await fetch(`${API_BASE}/messages`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, message })
+            });
+            if (res.ok) {
+                showToast('Message sent!');
+                document.getElementById('messageForm').reset();
+                fetchMessages();
+            } else {
+                const err = await res.json();
+                showToast(err.error || 'Failed', true);
+            }
+        } catch (err) { showToast('Server error', true); }
+    });
+    
+    window.deleteMessage = async (id) => {
+        if (!confirm('Delete this message?')) return;
+        try {
+            const res = await fetch(`${API_BASE}/messages/${id}`, { method: 'DELETE' });
+            if (res.ok) {
+                showToast('Message deleted');
+                fetchMessages();
+            } else {
+                showToast('Delete failed', true);
+            }
+        } catch (err) { showToast('Error', true); }
+    };
+    
+    document.getElementById('clearAllMessagesBtn').addEventListener('click', async () => {
+        if (!confirm('⚠️ Delete ALL messages? This cannot be undone.')) return;
+        try {
+            const res = await fetch(`${API_BASE}/messages`, { method: 'DELETE' });
+            if (res.ok) {
+                showToast('All messages cleared');
+                fetchMessages();
+            } else {
+                showToast('Failed to clear', true);
+            }
+        } catch (err) { showToast('Error', true); }
+    });
+    
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    fetchHobbies();
+    fetchMessages();
+</script>
+</body>
+</html>
